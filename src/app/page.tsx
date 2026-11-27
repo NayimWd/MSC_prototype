@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight, BookOpenCheck, CalendarClock, GraduationCap, Megaphone, Users, UserSquare2 } from "lucide-react";
+import { BookOpenCheck, CalendarClock, GraduationCap, Megaphone, Users, UserSquare2 } from "lucide-react";
 import { getDict } from "@/lib/lang-server";
 import { getPinnedNotices } from "@/lib/api";
 import { Container, SectionTitle } from "@/components/ui/page-header";
@@ -8,27 +8,21 @@ import { Card, CardContent } from "@/components/ui/card";
 import { buttonStyles } from "@/components/ui/button";
 import { CardSkeleton } from "@/components/ui/skeleton";
 import { NoticeCard } from "@/components/shared/notice-card";
+import { HeroBanner, type HeroSlide } from "@/components/home/hero-banner";
 import { classNumbers, classLabel, sections } from "@/data/subjects";
 import { exams } from "@/data/results";
 import { leaders } from "@/data/leadership";
+import { school } from "@/data/school";
 import { LeaderPhoto } from "@/components/shared/leader-photo";
 import { students } from "@/data/students";
 import { teachers } from "@/data/teachers";
-import { num } from "@/lib/utils";
+import { cn, num } from "@/lib/utils";
 import type { Lang } from "@/lib/i18n";
 
 const copy = {
   eyebrow: { en: "Welcome to", bn: "স্বাগতম" },
-  headline: {
-    en: "Everything parents and students need, in one place.",
-    bn: "অভিভাবক ও শিক্ষার্থীদের সব প্রয়োজনীয় তথ্য এক জায়গায়।",
-  },
-  sub: {
-    en: "Check notices, find results, view class routines and meet our teachers — fast on any phone.",
-    bn: "নোটিশ দেখুন, ফলাফল খুঁজুন, ক্লাস রুটিন দেখুন এবং শিক্ষকদের সঙ্গে পরিচিত হোন — যেকোনো ফোনে দ্রুত।",
-  },
-  resultCta: { en: "Find your result", bn: "ফলাফল খুঁজুন" },
-  noticeCta: { en: "Latest notices", bn: "সর্বশেষ নোটিশ" },
+  slideDots: { en: "Go to slide", bn: "স্লাইড" },
+  est: { en: "Est.", bn: "স্থাপিত" },
   quickResult: { en: "Quick result lookup", bn: "দ্রুত ফলাফল অনুসন্ধান" },
   rollPlaceholder: { en: "Roll number or student ID", bn: "রোল নম্বর বা শিক্ষার্থী আইডি" },
   go: { en: "Search", bn: "খুঁজুন" },
@@ -40,6 +34,85 @@ const copy = {
   latest: { en: "Notice board", bn: "নোটিশ বোর্ড" },
   readFull: { en: "Read full message", bn: "পূর্ণ বাণী পড়ুন" },
   leaders: { en: "Words from our leaders", bn: "আমাদের নেতৃত্বের বাণী" },
+};
+
+// Sample marketing text for the pitch. The school should approve the final wording.
+const slideCopy = [
+  {
+    icon: "admission",
+    tag: { en: "Admission open", bn: "ভর্তি চলছে" },
+    title: { en: "Give your child a bright start.", bn: "আপনার সন্তানের উজ্জ্বল ভবিষ্যতের সূচনা করুন।" },
+    text: {
+      en: "Read the admission notice and get ready for the new session.",
+      bn: "ভর্তির নোটিশ পড়ুন এবং নতুন সেশনের জন্য প্রস্তুতি নিন।",
+    },
+    cta: { en: "Admission notice", bn: "ভর্তির নোটিশ" },
+    href: "/notices?category=admission",
+  },
+  {
+    icon: "results",
+    tag: { en: "Results", bn: "ফলাফল" },
+    title: { en: "Your result, in a few seconds.", bn: "মাত্র কয়েক সেকেন্ডে আপনার ফলাফল।" },
+    text: {
+      en: "Enter your class and roll number to see your marksheet and print it.",
+      bn: "শ্রেণি ও রোল নম্বর দিয়ে মার্কশিট দেখুন এবং প্রিন্ট করুন।",
+    },
+    cta: { en: "Find your result", bn: "ফলাফল খুঁজুন" },
+    href: "/results",
+  },
+  {
+    icon: "quality",
+    tag: { en: "Since 2016", bn: "২০১৬ সাল থেকে" },
+    title: { en: "Learning with care, right here in Bogura.", bn: "বগুড়ায়, যত্ন ও নিষ্ঠার সঙ্গে শিক্ষা।" },
+    text: {
+      en: "Read the messages of our Chairman and Principal.",
+      bn: "আমাদের চেয়ারম্যান ও অধ্যক্ষের বাণী পড়ুন।",
+    },
+    cta: { en: "Read the messages", bn: "বাণী পড়ুন" },
+    href: "/leadership",
+  },
+  {
+    icon: "routine",
+    tag: { en: "Class routine", bn: "ক্লাস রুটিন" },
+    title: { en: "Never miss a class.", bn: "কোনো ক্লাস যেন বাদ না পড়ে।" },
+    text: {
+      en: "See today's classes by class and section, and print the whole week.",
+      bn: "শ্রেণি ও শাখা অনুযায়ী আজকের ক্লাস দেখুন এবং পুরো সপ্তাহের রুটিন প্রিন্ট করুন।",
+    },
+    cta: { en: "View routine", bn: "রুটিন দেখুন" },
+    href: "/routines",
+  },
+] as const;
+
+// Each tone is written out in full so Tailwind can see the class names.
+const statTones = [
+  { card: "bg-hero-from text-white", icon: "bg-white/15 text-white", label: "text-white/85" },
+  { card: "bg-secondary text-secondary-foreground", icon: "bg-white/10 text-accent", label: "text-secondary-foreground/80" },
+  {
+    card: "border-t-4 border-t-accent bg-card text-foreground",
+    icon: "bg-accent/15 text-accent",
+    label: "text-muted-foreground",
+  },
+  {
+    card: "border-t-4 border-t-primary bg-card text-foreground",
+    icon: "bg-primary/10 text-primary",
+    label: "text-muted-foreground",
+  },
+];
+
+const linkTones = {
+  accent: {
+    top: "border-t-accent",
+    icon: "bg-accent/15 text-accent group-hover:bg-accent group-hover:text-accent-foreground",
+  },
+  primary: {
+    top: "border-t-primary",
+    icon: "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground",
+  },
+  secondary: {
+    top: "border-t-secondary",
+    icon: "bg-secondary text-secondary-foreground group-hover:bg-primary group-hover:text-primary-foreground",
+  },
 };
 
 async function PinnedNotices({ lang, pinnedLabel }: { lang: Lang; pinnedLabel: string }) {
@@ -56,6 +129,21 @@ async function PinnedNotices({ lang, pinnedLabel }: { lang: Lang; pinnedLabel: s
 export default async function HomePage() {
   const { lang, t } = await getDict();
 
+  const slides: HeroSlide[] = slideCopy.map((s) => ({
+    icon: s.icon,
+    tag: s.tag[lang],
+    title: s.title[lang],
+    text: s.text[lang],
+    cta: s.cta[lang],
+    href: s.href,
+  }));
+
+  const facts = [
+    `${copy.est[lang]} ${num(school.established, lang)}`,
+    `EIIN ${num(school.eiin, lang)}`,
+    t.city,
+  ];
+
   const stats = [
     { label: copy.students[lang], value: students.length, icon: Users },
     { label: copy.teachers[lang], value: teachers.length, icon: UserSquare2 },
@@ -64,34 +152,48 @@ export default async function HomePage() {
   ];
 
   const links = [
-    { href: "/notices", label: t.nav.notices, icon: Megaphone },
-    { href: "/results", label: t.nav.results, icon: BookOpenCheck },
-    { href: "/routines", label: t.nav.routines, icon: CalendarClock },
-    { href: "/teachers", label: t.nav.teachers, icon: UserSquare2 },
-    { href: "/students", label: t.nav.students, icon: Users },
+    { href: "/notices", label: t.nav.notices, icon: Megaphone, tone: linkTones.accent },
+    { href: "/results", label: t.nav.results, icon: BookOpenCheck, tone: linkTones.primary },
+    { href: "/routines", label: t.nav.routines, icon: CalendarClock, tone: linkTones.secondary },
+    { href: "/teachers", label: t.nav.teachers, icon: UserSquare2, tone: linkTones.accent },
+    { href: "/students", label: t.nav.students, icon: Users, tone: linkTones.primary },
   ];
 
   return (
     <>
-      <section className="border-b border-border bg-gradient-to-b from-primary/10 to-transparent">
-        <Container className="grid gap-10 py-14 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:py-20">
+      {/* Hero: gradient from the brand palette, with an orange glow and soft shapes. */}
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-hero-from to-hero-to text-white">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -right-24 -top-28 size-96 rounded-full bg-accent/30 blur-3xl" />
+          <div className="absolute -bottom-32 -left-24 size-96 rounded-full bg-white/10 blur-3xl" />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: "radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+            }}
+          />
+          <GraduationCap className="absolute -bottom-12 right-[36%] hidden size-72 -rotate-12 text-white/5 lg:block" />
+        </div>
+
+        <Container className="grid gap-10 pb-24 pt-14 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:pb-28 lg:pt-20">
           <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">{copy.eyebrow[lang]}</p>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-white/80">{copy.eyebrow[lang]}</p>
             <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{t.schoolName}</h1>
-            <p className="mt-4 text-xl font-medium text-foreground/90">{copy.headline[lang]}</p>
-            <p className="mt-3 max-w-xl text-muted-foreground">{copy.sub[lang]}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/results" className={buttonStyles("primary")}>
-                {copy.resultCta[lang]}
-                <ArrowRight className="size-4" />
-              </Link>
-              <Link href="/notices" className={buttonStyles("outline")}>
-                {copy.noticeCta[lang]}
-              </Link>
+            <span className="mt-4 block h-1 w-14 rounded-full bg-accent" />
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {facts.map((f) => (
+                <li key={f} className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium backdrop-blur">
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <HeroBanner slides={slides} dotsLabel={copy.slideDots[lang]} />
             </div>
           </div>
 
-          <Card className="shadow-md">
+          <Card className="border-t-4 border-t-accent shadow-xl">
             <CardContent>
               <h2 className="mb-4 font-semibold">{copy.quickResult[lang]}</h2>
               <form action="/results" method="get" className="space-y-3">
@@ -129,25 +231,27 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <Container className="py-12">
+      {/* Stats overlap the bottom of the hero. */}
+      <Container className="relative z-10 -mt-12">
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {stats.map((s) => (
-            <Card key={s.label}>
-              <CardContent className="flex items-center gap-4">
-                <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+          {stats.map((s, i) => {
+            const tone = statTones[i % statTones.length];
+            return (
+              <div key={s.label} className={cn("flex items-center gap-4 rounded-2xl p-5 shadow-lg", tone.card)}>
+                <div className={cn("grid size-11 shrink-0 place-items-center rounded-xl", tone.icon)}>
                   <s.icon className="size-5" />
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{num(s.value, lang)}</p>
-                  <p className="text-sm text-muted-foreground">{s.label}</p>
+                  <p className={cn("text-sm", tone.label)}>{s.label}</p>
                 </div>
-              </CardContent>
-            </Card>
-          ))}
+              </div>
+            );
+          })}
         </div>
       </Container>
 
-      <Container>
+      <Container className="mt-14">
         <div className="mb-4">
           <SectionTitle>{copy.explore[lang]}</SectionTitle>
         </div>
@@ -156,9 +260,12 @@ export default async function HomePage() {
             <Link
               key={l.href}
               href={l.href}
-              className="group flex flex-col items-center gap-3 rounded-2xl border border-border bg-card p-5 text-center shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+              className={cn(
+                "group flex flex-col items-center gap-3 rounded-2xl border border-border border-t-4 bg-card p-5 text-center shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
+                l.tone.top,
+              )}
             >
-              <span className="grid size-12 place-items-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+              <span className={cn("grid size-12 place-items-center rounded-xl transition-colors", l.tone.icon)}>
                 <l.icon className="size-6" />
               </span>
               <span className="text-sm font-semibold">{l.label}</span>
@@ -167,63 +274,69 @@ export default async function HomePage() {
         </div>
       </Container>
 
-      <Container className="mt-14">
-        <div className="mb-4 flex items-end justify-between">
-          <SectionTitle>{copy.latest[lang]}</SectionTitle>
-          <Link href="/notices" className="text-sm font-medium text-primary hover:underline">
-            {t.common.viewAll} →
-          </Link>
-        </div>
-        <Suspense
-          fallback={
-            <div className="grid gap-4 md:grid-cols-2">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <CardSkeleton key={i} />
-              ))}
-            </div>
-          }
-        >
-          <PinnedNotices lang={lang} pinnedLabel={t.common.pinned} />
-        </Suspense>
-      </Container>
+      {/* Notice board on a light brand tint. */}
+      <section className="mt-14 border-y border-primary/15 bg-primary/5 py-12">
+        <Container>
+          <div className="mb-4 flex items-end justify-between">
+            <SectionTitle>{copy.latest[lang]}</SectionTitle>
+            <Link href="/notices" className="text-sm font-medium text-primary hover:underline">
+              {t.common.viewAll} →
+            </Link>
+          </div>
+          <Suspense
+            fallback={
+              <div className="grid gap-4 md:grid-cols-2">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <CardSkeleton key={i} />
+                ))}
+              </div>
+            }
+          >
+            <PinnedNotices lang={lang} pinnedLabel={t.common.pinned} />
+          </Suspense>
+        </Container>
+      </section>
 
-      <Container className="mt-14">
-        <div className="mb-4">
-          <SectionTitle>{copy.leaders[lang]}</SectionTitle>
-        </div>
-        <div className="grid gap-5 md:grid-cols-2">
-          {(["chairman", "principal"] as const).map((key) => {
-            const p = leaders[key];
-            return (
-              <Card key={key} className="flex flex-col overflow-hidden">
-                <div className="bg-secondary px-6 py-3.5 text-secondary-foreground">
-                  <h3 className="font-semibold">{p.title[lang]}</h3>
-                  <span className="mt-2 block h-0.5 w-10 rounded-full bg-accent" />
-                </div>
-                <CardContent className="flex flex-1 flex-col gap-4 p-6">
-                  <div className="flex items-center gap-4">
-                    <LeaderPhoto
-                      src={p.photo}
-                      name={p.name}
-                      className="size-16 rounded-full ring-2 ring-accent ring-offset-2 ring-offset-card"
-                    />
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-primary">{p.role[lang]}</p>
-                      <p className="font-bold leading-snug">{p.name}</p>
-                    </div>
+      {/* Leadership on a dark band. */}
+      <section className="bg-secondary py-12 text-secondary-foreground">
+        <Container>
+          <div className="mb-6">
+            <SectionTitle>{copy.leaders[lang]}</SectionTitle>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            {(["chairman", "principal"] as const).map((key) => {
+              const p = leaders[key];
+              return (
+                <Card key={key} className="flex flex-col overflow-hidden">
+                  <div className="bg-hero-from px-6 py-3.5 text-white">
+                    <h3 className="font-semibold">{p.title[lang]}</h3>
+                    <span className="mt-2 block h-0.5 w-10 rounded-full bg-accent" />
                   </div>
-                  <p lang="bn" className="line-clamp-5 leading-7 text-muted-foreground">
-                    {p.message[0]}
-                  </p>
-                  <Link href={`/leadership#${key}`} className="mt-auto text-sm font-medium text-primary hover:underline">
-                    {copy.readFull[lang]} →
-                  </Link>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-      </Container>
+                  <CardContent className="flex flex-1 flex-col gap-4 p-6">
+                    <div className="flex items-center gap-4">
+                      <LeaderPhoto
+                        src={p.photo}
+                        name={p.name}
+                        className="size-16 rounded-full ring-2 ring-accent ring-offset-2 ring-offset-card"
+                      />
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-primary">{p.role[lang]}</p>
+                        <p className="font-bold leading-snug">{p.name}</p>
+                      </div>
+                    </div>
+                    <p lang="bn" className="line-clamp-5 leading-7 text-muted-foreground">
+                      {p.message[0]}
+                    </p>
+                    <Link href={`/leadership#${key}`} className="mt-auto text-sm font-medium text-primary hover:underline">
+                      {copy.readFull[lang]} →
+                    </Link>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
     </>
   );
 }

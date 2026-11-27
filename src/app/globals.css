@@ -21,6 +21,9 @@
   --success: #16a34a;
   --warning: #d97706;
   --danger-foreground: #ffffff;
+  /* Home hero gradient, built from the palette above. */
+  --hero-from: var(--primary);
+  --hero-to: var(--secondary);
 }
 
 .dark {
@@ -41,6 +44,8 @@
   --success: #4ade80;
   --warning: #fbbf24;
   --danger-foreground: #090d16;
+  --hero-from: color-mix(in srgb, var(--primary) 50%, #000);
+  --hero-to: var(--background);
 }
 
 @theme inline {
@@ -61,6 +66,8 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger-foreground: var(--danger-foreground);
+  --color-hero-from: var(--hero-from);
+  --color-hero-to: var(--hero-to);
 }
 
 html {

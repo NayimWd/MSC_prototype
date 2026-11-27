@@ -55,7 +55,7 @@ export function NoticeMarquee({
                 key={copy}
                 ref={copy === 0 ? groupRef : undefined}
                 aria-hidden={copy === 1 ? true : undefined}
-                className="flex min-w-[100vw] shrink-0 items-center justify-around gap-8 whitespace-nowrap"
+                className="flex min-w-screen shrink-0 items-center justify-around gap-8 whitespace-nowrap"
               >
                 {items.map((item) => (
                   <span key={item.id} className="flex items-center gap-8">
