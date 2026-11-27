@@ -20,6 +20,7 @@ export function Navbar() {
     { href: "/notices", label: t.nav.notices },
     { href: "/results", label: t.nav.results },
     { href: "/routines", label: t.nav.routines },
+    { href: "/academics", label: t.nav.academics },
     { href: "/teachers", label: t.nav.teachers },
     { href: "/students", label: t.nav.students },
     { href: "/leadership", label: t.nav.leadership },
