@@ -162,7 +162,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero: gradient from the brand palette, with an orange glow and soft shapes. */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-hero-from to-hero-to text-white">
+      <section className="relative isolate overflow-hidden bg-linear-to-br from-hero-from to-hero-to text-white">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -right-24 -top-28 size-96 rounded-full bg-accent/30 blur-3xl" />
           <div className="absolute -bottom-32 -left-24 size-96 rounded-full bg-white/10 blur-3xl" />
