@@ -20,8 +20,9 @@ export const metadata: Metadata = {
 // Runs before paint so the saved theme never flashes the wrong colors.
 const themeScript = `
 try {
-  var s = localStorage.getItem('theme');
-  var d = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let s = localStorage.getItem('theme');
+  //  let d = s ? s === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; 
+  let d = s === 'dark';
   if (d) document.documentElement.classList.add('dark');
 } catch (e) {}
 `;
@@ -30,7 +31,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const lang = await getLang();
 
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={lang} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

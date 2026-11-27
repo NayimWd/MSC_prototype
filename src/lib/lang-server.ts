@@ -3,7 +3,7 @@ import { dict, LANG_COOKIE, type Lang } from "./i18n";
 
 export async function getLang(): Promise<Lang> {
   const store = await cookies();
-  return store.get(LANG_COOKIE)?.value === "bn" ? "bn" : "en";
+  return store.get(LANG_COOKIE)?.value === "en" ? "en" : "bn";
 }
 
 export async function getDict() {
