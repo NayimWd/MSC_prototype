@@ -4,6 +4,8 @@
 export const developer = {
   show: true,
   name: "Nayim Hasan",
+  role: { en: "Frontend & MERN Stack Developer", bn: "ফ্রন্টএন্ড ও MERN স্ট্যাক ডেভেলপার" },
+  location: { en: "Bogura, Bangladesh", bn: "বগুড়া, বাংলাদেশ" },
   email: "nayim.wd@gmail.com",
   phone: "01766965305", // placeholder: replace with your number (empty string hides the button)
   portfolio: "https://nayim-hasan-portfolio.vercel.app/",

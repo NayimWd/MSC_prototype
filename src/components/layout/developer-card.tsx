@@ -1,4 +1,5 @@
-import { Code, Globe, Mail, Phone } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Code, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { getDict } from "@/lib/lang-server";
 import { developer } from "@/data/developer";
 import { Container } from "@/components/ui/page-header";
@@ -13,7 +14,7 @@ export async function DeveloperCard() {
     <Container className="no-print mt-16">
       <section
         aria-label={L("About this prototype", "এই প্রোটোটাইপ সম্পর্কে")}
-        className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 shadow-sm md:flex-row md:items-center md:justify-between"
+        className="flex flex-col gap-5 rounded-2xl border border-border border-l-4 border-l-accent bg-card p-6 shadow-sm lg:flex-row lg:items-center lg:justify-between"
       >
         <div className="flex items-start gap-4">
           <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
@@ -24,7 +25,14 @@ export async function DeveloperCard() {
               {L("Prototype designed & developed by", "প্রোটোটাইপ ডিজাইন ও ডেভেলপমেন্ট")}
             </p>
             <p className="text-lg font-bold">{developer.name}</p>
-            <p className="mt-1 max-w-md text-sm text-muted-foreground">
+            <p className="flex flex-wrap items-center gap-x-3 text-sm font-medium text-primary">
+              {developer.role[lang]}
+              <span className="inline-flex items-center gap-1 text-muted-foreground">
+                <MapPin className="size-3.5" />
+                {developer.location[lang]}
+              </span>
+            </p>
+            <p className="mt-2 max-w-md text-sm text-muted-foreground">
               {L(
                 "A concept for the school. Student, notice and result data shown here is sample data.",
                 "এটি স্কুলের জন্য একটি ধারণা-প্রোটোটাইপ। এখানকার শিক্ষার্থী, নোটিশ ও ফলাফলের তথ্য নমুনা মাত্র।",
@@ -48,11 +56,15 @@ export async function DeveloperCard() {
             href={developer.portfolio}
             target="_blank"
             rel="noopener noreferrer"
-            className={buttonStyles("primary", "sm")}
+            className={buttonStyles("outline", "sm")}
           >
             <Globe className="size-4" />
             {L("Portfolio", "পোর্টফোলিও")}
           </a>
+          <Link href="/proposal" className={buttonStyles("primary", "sm")}>
+            {L("View proposal", "প্রস্তাবনা দেখুন")}
+            <ArrowRight className="size-4" />
+          </Link>
         </div>
       </section>
     </Container>
