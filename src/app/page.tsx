@@ -87,17 +87,9 @@ const slideCopy = [
 // Each tone is written out in full so Tailwind can see the class names.
 const statTones = [
   { card: "bg-hero-from text-white", icon: "bg-white/15 text-white", label: "text-white/85" },
-  { card: "bg-secondary text-secondary-foreground", icon: "bg-white/10 text-accent", label: "text-secondary-foreground/80" },
-  {
-    card: "border-t-4 border-t-accent bg-card text-foreground",
-    icon: "bg-accent/15 text-accent",
-    label: "text-muted-foreground",
-  },
-  {
-    card: "border-t-4 border-t-primary bg-card text-foreground",
-    icon: "bg-primary/10 text-primary",
-    label: "text-muted-foreground",
-  },
+  { card: "bg-hero-from text-white", icon: "bg-white/15 text-white", label: "text-white/85" },
+  { card: "bg-hero-from text-white", icon: "bg-white/15 text-white", label: "text-white/85" },
+  { card: "bg-hero-from text-white", icon: "bg-white/15 text-white", label: "text-white/85" },
 ];
 
 const linkTones = {
