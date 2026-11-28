@@ -79,10 +79,10 @@ export const improvements: Feature[] = [
   {
     title: { en: "People lists", bn: "পরিচিতি তালিকা" },
     text: {
-      en: "Class, section and shift filters. Student contact details stay hidden from the public.",
-      bn: "শ্রেণি, শাখা ও শিফট ফিল্টার। শিক্ষার্থীর যোগাযোগের তথ্য জনসমক্ষে গোপন থাকে।",
+      en: "Filters for students, teachers, committee, donors and staff. Student contact details stay hidden from the public.",
+      bn: "শিক্ষার্থী, শিক্ষক, কমিটি, দাতা ও কর্মচারীর তালিকায় ফিল্টার। শিক্ষার্থীর যোগাযোগের তথ্য জনসমক্ষে গোপন থাকে।",
     },
-    status: "partial",
+    status: "built",
   },
   {
     title: { en: "Academics hub", bn: "একাডেমিক হাব" },
@@ -90,7 +90,7 @@ export const improvements: Feature[] = [
       en: "Book list, syllabus, dress code, seats and fees in one place, class by class.",
       bn: "বইয়ের তালিকা, সিলেবাস, ড্রেস কোড, আসন ও ফি—শ্রেণি অনুযায়ী এক জায়গায়।",
     },
-    status: "planned",
+    status: "built",
   },
   {
     title: { en: "Routines", bn: "রুটিন" },
@@ -111,10 +111,10 @@ export const improvements: Feature[] = [
   {
     title: { en: "Fee and payslip lookup", bn: "ফি ও পেস্লিপ অনুসন্ধান" },
     text: {
-      en: "See paid and due fees by student ID and print a receipt.",
-      bn: "শিক্ষার্থী আইডি দিয়ে পরিশোধিত ও বকেয়া ফি দেখা এবং রসিদ প্রিন্ট।",
+      en: "The fee structure is shown. Checking paid and due fees by student ID, with a printable receipt, is planned.",
+      bn: "ফির কাঠামো দেখানো হয়েছে। শিক্ষার্থী আইডি দিয়ে পরিশোধিত ও বকেয়া ফি দেখা এবং রসিদ প্রিন্ট করার সুবিধা পরিকল্পিত।",
     },
-    status: "planned",
+    status: "partial",
   },
   {
     title: { en: "Attendance dashboard", bn: "উপস্থিতি ড্যাশবোর্ড" },
