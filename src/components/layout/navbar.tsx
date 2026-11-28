@@ -23,7 +23,7 @@ export function Navbar() {
     { href: "/academics", label: t.nav.academics },
     { href: "/teachers", label: t.nav.teachers },
     { href: "/students", label: t.nav.students },
-    { href: "/leadership", label: t.nav.leadership },
+    { href: "/about", label: t.nav.about },
   ];
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));

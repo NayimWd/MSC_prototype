@@ -17,6 +17,7 @@ export const dict = {
       teachers: "Teachers",
       students: "Students",
       leadership: "Leadership",
+      about: "About",
       search: "Search",
     },
     common: {
@@ -56,6 +57,7 @@ export const dict = {
       teachers: "শিক্ষক",
       students: "শিক্ষার্থী",
       leadership: "বাণী",
+      about: "পরিচিতি",
       search: "অনুসন্ধান",
     },
     common: {
