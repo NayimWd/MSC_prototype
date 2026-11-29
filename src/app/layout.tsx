@@ -8,13 +8,30 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { DeveloperCard } from "@/components/layout/developer-card";
 import { NoticeTicker } from "@/components/layout/notice-ticker";
+import { BackToTop } from "@/components/layout/back-to-top";
+import { school } from "@/data/school";
+
+const siteName = "Independent Model School & College, Bogura";
+const siteDescription =
+  "ইনডিপেনডেন্ট মডেল স্কুল এ্যান্ড কলেজ, বগুড়া। Notices, results, routines, academics, teachers and students. " +
+  school.tagline.bn + " · " + school.tagline.en;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(school.siteUrl),
   title: {
-    default: "Independent Model School & College, Bogura",
+    default: siteName,
     template: "%s · Independent Model School & College",
   },
-  description: "Official website prototype — notices, results, routines, teachers and students.",
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName,
+    title: siteName,
+    description: siteDescription,
+    locale: "bn_BD",
+    alternateLocale: ["en_US"],
+  },
+  twitter: { card: "summary_large_image", title: siteName, description: siteDescription },
 };
 
 // Runs before paint so the saved theme never flashes the wrong colors.
@@ -51,6 +68,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <main className="flex-1">{children}</main>
           <DeveloperCard />
           <Footer />
+          <BackToTop />
         </LanguageProvider>
         <span className="sr-only">{dict[lang].schoolName}</span>
       </body>

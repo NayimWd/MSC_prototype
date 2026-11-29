@@ -108,7 +108,7 @@ export default async function RoutinesPage({ searchParams }: { searchParams: SP 
 
       {selected !== "all" && today === null ? (
         <p className="mt-4 text-sm text-muted-foreground">
-          {L("Showing Sunday because the school is closed today.", "আজ বন্ধের দিন, তাই রবিবারের রুটিন দেখানো হচ্ছে।")}
+          {L("Showing the Demo Routine.", "নমুনা রুটিন দেখানো হচ্ছে।")}
         </p>
       ) : null}
     </Container>

@@ -5,6 +5,13 @@ import type { L } from "@/lib/i18n";
 export const school = {
   eiin: "139418",
   established: 2016,
+  // Public address of the live site. Used for link previews (WhatsApp, Facebook, LinkedIn).
+  siteUrl: "https://imscbogra.vercel.app",
+  // Tagline shown on the link-preview image. Needs the school's approval.
+  tagline: {
+    en: "Knowledge. Character. Success.",
+    bn: "জ্ঞান, নৈতিকতা, সাফল্য",
+  } satisfies L,
   phone: "01713659380",
   email: "imscbogra@gmail.com",
   address: {

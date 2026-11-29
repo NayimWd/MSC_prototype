@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { BookOpenCheck, CalendarClock, GraduationCap, Megaphone, Users, UserSquare2 } from "lucide-react";
+import { BookOpenCheck, CalendarClock, GraduationCap, Library, Megaphone, Users, UserSquare2 } from "lucide-react";
 import { getDict } from "@/lib/lang-server";
 import { getPinnedNotices } from "@/lib/api";
 import { Container, SectionTitle } from "@/components/ui/page-header";
@@ -101,6 +101,10 @@ const linkTones = {
     top: "border-t-primary",
     icon: "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground",
   },
+  success: {
+    top: "border-t-success",
+    icon: "bg-success/15 text-success group-hover:bg-success group-hover:text-white",
+  },
   secondary: {
     top: "border-t-secondary",
     icon: "bg-secondary text-secondary-foreground group-hover:bg-primary group-hover:text-primary-foreground",
@@ -147,8 +151,9 @@ export default async function HomePage() {
     { href: "/notices", label: t.nav.notices, icon: Megaphone, tone: linkTones.accent },
     { href: "/results", label: t.nav.results, icon: BookOpenCheck, tone: linkTones.primary },
     { href: "/routines", label: t.nav.routines, icon: CalendarClock, tone: linkTones.secondary },
-    { href: "/teachers", label: t.nav.teachers, icon: UserSquare2, tone: linkTones.accent },
-    { href: "/students", label: t.nav.students, icon: Users, tone: linkTones.primary },
+    { href: "/academics", label: t.nav.academics, icon: Library, tone: linkTones.success },
+    { href: "/teachers", label: t.nav.teachers, icon: UserSquare2, tone: linkTones.primary },
+    { href: "/students", label: t.nav.students, icon: Users, tone: linkTones.secondary },
   ];
 
   return (
@@ -247,7 +252,7 @@ export default async function HomePage() {
         <div className="mb-4">
           <SectionTitle>{copy.explore[lang]}</SectionTitle>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {links.map((l) => (
             <Link
               key={l.href}
